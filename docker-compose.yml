@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  # База данных PostgreSQL с поддержкой геопространственных данных PostGIS
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: rideradar-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres_password}
+      POSTGRES_DB: ${DB_NAME:-rideradar}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/src/migrations:/docker-entrypoint-initdb.d
+    networks:
+      - rideradar-network
+
+  # Redis для быстрого кэширования гео-точек (GEOADD/GEORADIUS) и Pub/Sub
+  redis:
+    image: redis:7-alpine
+    container_name: rideradar-redis
+    restart: always
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - rideradar-network
+
+  # Серверное API приложение
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: rideradar-backend
+    restart: always
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      PORT: 3000
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres_password}
+      DB_NAME: ${DB_NAME:-rideradar}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      SPEED_LIMIT_KMH: 25
+      REPORT_TTL_MINUTES: 60
+    ports:
+      - "3000:3000"
+    networks:
+      - rideradar-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  rideradar-network:
+    driver: bridge
+

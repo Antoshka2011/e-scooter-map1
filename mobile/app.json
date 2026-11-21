@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "RideRadar",
+    "slug": "rideradar",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#0a0d14"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "UIBackgroundModes": ["location", "audio"],
+        "NSLocationWhenInUseUsageDescription": "RideRadar отслеживает скорость движения и предупреждает о патрулях полиции на маршруте.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "RideRadar работает в фоне при выключенном экране для звуковых предупреждений о патрулях."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0a0d14"
+      },
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "VIBRATE"
+      ]
+    }
+  }
+}
+
