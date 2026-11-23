@@ -1,7 +1,7 @@
 {
   "name": "RideRadar — Радар для самокатов и велосипедов",
   "short_name": "RideRadar",
-  "start_url": "./index.html",
+  "start_url": "./google_maps.html",
   "display": "standalone",
   "background_color": "#0a0d14",
   "theme_color": "#0a0d14",

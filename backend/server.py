@@ -267,6 +267,8 @@ def api_get_db_status():
 
 @app.get("/")
 def get_root():
+    if os.path.exists("google_maps.html"):
+        return FileResponse("google_maps.html")
     if os.path.exists("index.html"):
         return FileResponse("index.html")
     return {
@@ -278,9 +280,11 @@ def get_root():
 
 @app.get("/google")
 def get_google_view():
+    if os.path.exists("google_maps.html"):
+        return FileResponse("google_maps.html")
     if os.path.exists("index.html"):
         return FileResponse("index.html")
-    return {"error": "index.html not found"}
+    return {"error": "google_maps.html not found"}
 
 # --- REST ЭНДПОИНТЫ МЕТОК ---
 

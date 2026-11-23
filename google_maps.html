@@ -135,15 +135,15 @@
       margin-top: 2px;
     }
 
-    /* Верхний HUD спидометра в стиле Frosted Glass */
+    /* Верхний HUD спидометра в стиле Frosted Glass (компактный: в 2 раза тоньше) */
     .dashboard-hud {
-      background: rgba(11, 26, 19, 0.82);
+      background: rgba(11, 26, 19, 0.86);
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: 
         inset 0 -1px 0 rgba(255, 255, 255, 0.05),
-        0 15px 40px rgba(0, 0, 0, 0.6),
-        0 0 35px rgba(74, 222, 128, 0.08);
-      padding: 14px 20px;
+        0 10px 25px rgba(0, 0, 0, 0.55),
+        0 0 25px rgba(74, 222, 128, 0.08);
+      padding: 6px 14px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -158,21 +158,21 @@
       justify-content: space-between;
       width: 100%;
       max-width: 540px;
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-muted);
-      margin-bottom: 8px;
+      margin-bottom: 2px;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 4px;
       align-items: center;
     }
 
     .brand-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       background: rgba(134, 239, 172, 0.14);
       border: 1px solid rgba(134, 239, 172, 0.35);
-      padding: 5px 14px;
+      padding: 4px 11px;
       border-radius: 9999px;
       box-shadow: 0 4px 15px rgba(74, 222, 128, 0.15);
     }
@@ -180,15 +180,15 @@
     .status-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.12);
       color: var(--text-muted);
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 9999px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 11.5px;
+      font-size: 11px;
       font-family: 'Outfit', sans-serif;
       transition: all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
@@ -213,23 +213,37 @@
       font-weight: 700;
     }
 
+    .status-badge-tracking {
+      border-color: rgba(134, 239, 172, 0.38);
+      color: var(--sage-primary);
+      background: rgba(134, 239, 172, 0.09);
+      font-weight: 700;
+    }
+
+    .status-badge-tracking.active {
+      background: rgba(134, 239, 172, 0.25);
+      border-color: var(--sage-primary);
+      box-shadow: 0 0 14px rgba(134, 239, 172, 0.35);
+    }
+
     .speed-display-box {
       display: flex;
       align-items: baseline;
       justify-content: center;
-      gap: 8px;
-      margin: 2px 0;
+      gap: 5px;
+      margin: 0;
+      line-height: 1;
     }
 
     .current-speed {
       font-family: 'Outfit', 'Orbitron', monospace;
-      font-size: 72px;
+      font-size: 38px;
       font-weight: 900;
       line-height: 1;
       color: var(--sage-primary);
-      text-shadow: 0 0 35px rgba(134, 239, 172, 0.45);
+      text-shadow: 0 0 24px rgba(134, 239, 172, 0.45);
       transition: color 0.25s, text-shadow 0.25s;
-      letter-spacing: -1px;
+      letter-spacing: -0.5px;
     }
 
     .current-speed.warning {
@@ -256,84 +270,127 @@
     }
 
     .speed-unit {
-      font-size: 18px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--text-muted);
       text-transform: uppercase;
       font-family: 'Outfit', sans-serif;
     }
 
-    /* Выбор предела скорости по правилам Франции (EDPM) */
-    .speed-limits-row {
+
+
+    /* Отдельный раздел сверху: Трекинг поездки */
+    .tracking-panel {
+      position: absolute;
+      top: 104px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      width: calc(100% - 20px);
+      max-width: 520px;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .tracking-panel.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .tracking-inner {
+      background: rgba(11, 26, 19, 0.94);
+      border: 1px solid rgba(134, 239, 172, 0.28);
+      border-radius: 18px;
+      padding: 9px 12px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), 0 0 25px rgba(74, 222, 128, 0.12);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+    }
+
+    .tracking-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .tracking-title-box {
       display: flex;
       align-items: center;
       gap: 6px;
-      margin-top: 6px;
-    }
-
-    .limit-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--card-border);
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 13px;
-      border-radius: 9999px;
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      font-family: 'Outfit', sans-serif;
-    }
-
-    .limit-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(134, 239, 172, 0.3);
-      color: #ffffff;
-    }
-
-    .limit-btn.active {
-      background: rgba(134, 239, 172, 0.22);
-      border-color: var(--sage-primary);
       color: var(--sage-primary);
-      box-shadow: 0 0 16px rgba(134, 239, 172, 0.25);
     }
 
-    .trip-stats {
-      display: flex;
-      justify-content: space-around;
-      width: 100%;
-      max-width: 500px;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.09);
-      gap: 8px;
+    .tracking-live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+      animation: pulseDot 1.5s infinite;
     }
 
-    .stat-item {
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(1.3); }
+    }
+
+    .tracking-btn-action {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      padding: 3px 9px;
+      border-radius: 9999px;
+      font-size: 10.5px;
+      cursor: pointer;
+      font-family: 'Outfit', sans-serif;
+      transition: all 0.2s;
+    }
+
+    .tracking-btn-action:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
+    .tracking-btn-close {
+      padding: 3px 8px;
+      font-weight: 700;
+    }
+
+    .tracking-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .tracking-stat-card {
       display: flex;
       flex-direction: column;
       align-items: center;
-      background: rgba(255, 255, 255, 0.035);
-      padding: 6px 12px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      flex: 1;
-      min-width: 0;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 6px 3px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
     }
 
-    .stat-value {
+    .tracking-val {
       font-family: 'Outfit', monospace;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       color: var(--text-main);
     }
 
-    .stat-label {
-      font-size: 9.5px;
+    .tracking-lbl {
+      font-size: 9px;
       font-weight: 700;
       color: var(--text-muted);
       margin-top: 2px;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
     }
 
     /* Google Map Контейнер */
@@ -359,18 +416,18 @@
 
     .controls-dock {
       width: 100%;
-      max-width: 500px;
+      max-width: 440px;
       background: rgba(11, 26, 19, 0.84);
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: 
         inset 0 1px 0 rgba(255, 255, 255, 0.24),
-        0 25px 65px rgba(0, 0, 0, 0.75),
+        0 20px 50px rgba(0, 0, 0, 0.75),
         0 0 35px rgba(74, 222, 128, 0.1);
-      border-radius: 32px;
-      padding: 12px 14px;
+      border-radius: 9999px;
+      padding: 6px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 0;
       backdrop-filter: blur(36px) saturate(190%);
       -webkit-backdrop-filter: blur(36px) saturate(190%);
       pointer-events: auto;
@@ -1126,23 +1183,23 @@
   </div>
 
   <div style="display: flex; flex-direction: column; height: 100%; position: relative;">
-    <!-- Спидометр и верхний HUD в стиле Leafora -->
+    <!-- Спидометр и верхний HUD в стиле Leafora (компактный: в 2 раза меньше) -->
     <header class="dashboard-hud">
       <div class="top-status-bar">
-        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-          <div class="brand-pill">
-            <span style="font-size: 14px;">🌿</span>
-            <span style="font-family: 'Outfit', sans-serif; font-weight: 800; color: #ffffff; letter-spacing: -0.2px;">RideRadar</span>
-          </div>
+        <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
           <button class="status-badge status-badge-auth" onclick="openAuthModal('register')" id="auth-nav-btn">
-            👤 Регистрация / Вход
+            👤 Вход
           </button>
         </div>
 
-        <div style="display: flex; gap: 6px; align-items: center;">
-          <button class="status-badge" onclick="toggleVoiceLang()" id="voice-lang-btn">🇫🇷 FR / 🇷🇺 RU</button>
+        <div style="display: flex; gap: 5px; align-items: center;">
+          <!-- Кнопка отдельного раздела трекинга -->
+          <button class="status-badge status-badge-tracking" id="tracking-toggle-btn" onclick="toggleTrackingPanel()" title="Открыть панель трекинга">
+            📊 Трекинг <span id="quick-track-badge" style="font-size: 10px; opacity: 0.85; margin-left: 2px;">0.0 км</span>
+          </button>
+          <button class="status-badge" onclick="toggleVoiceLang()" id="voice-lang-btn">🇫🇷/🇷🇺</button>
           <div class="status-badge" onclick="toggleMute()" style="cursor: pointer;">
-            <span id="sound-icon">🔊 Звук</span>
+            <span id="sound-icon">🔊</span>
           </div>
         </div>
       </div>
@@ -1152,63 +1209,57 @@
         <span class="speed-unit">км/ч</span>
       </div>
 
-      <!-- Французские лимиты скорости (EDPM) -->
-      <div class="speed-limits-row">
-        <span style="font-size: 11px; color: var(--text-muted); margin-right: 4px; font-weight: 700; text-transform: uppercase;">Лимит:</span>
-        <button class="limit-btn" onclick="setSpeedLimit(6, event)">6 (Пешеход)</button>
-        <button class="limit-btn" onclick="setSpeedLimit(20, event)">20 (Зона 30)</button>
-        <button class="limit-btn active" id="limit-25-btn" onclick="setSpeedLimit(25, event)">25 (EDPM)</button>
-      </div>
 
-      <div class="trip-stats">
-        <div class="stat-item">
-          <span class="stat-value" id="max-speed-value">0.0</span>
-          <span class="stat-label">Макс. км/ч</span>
+    </header>
+
+    <!-- Отдельный раздел сверху: Трекинг поездки (вынесен из спидометра) -->
+    <div id="tracking-panel" class="tracking-panel">
+      <div class="tracking-inner">
+        <div class="tracking-top-row">
+          <div class="tracking-title-box">
+            <span style="font-size: 14px;">📊</span>
+            <span style="font-weight: 800; font-family: 'Outfit', sans-serif; font-size: 11.5px; letter-spacing: 0.3px; text-transform: uppercase;">Трекинг поездки</span>
+            <span class="tracking-live-dot"></span>
+          </div>
+          <div style="display: flex; gap: 5px; align-items: center;">
+            <button class="tracking-btn-action" onclick="resetTrackingStats()" title="Сбросить показатели">🔄 Сброс</button>
+            <button class="tracking-btn-action tracking-btn-close" onclick="toggleTrackingPanel()" title="Закрыть">✕</button>
+          </div>
         </div>
-        <div class="stat-item">
-          <span class="stat-value" id="avg-speed-value">0.0</span>
-          <span class="stat-label">Сред. км/ч</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-value" id="distance-value">0.00</span>
-          <span class="stat-label">Дистанция</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-value" id="time-value">00:00</span>
-          <span class="stat-label">Время</span>
+
+        <div class="tracking-grid">
+          <div class="tracking-stat-card">
+            <span class="tracking-val" id="max-speed-value">0.0</span>
+            <span class="tracking-lbl">Макс. км/ч</span>
+          </div>
+          <div class="tracking-stat-card">
+            <span class="tracking-val" id="avg-speed-value">0.0</span>
+            <span class="tracking-lbl">Сред. км/ч</span>
+          </div>
+          <div class="tracking-stat-card">
+            <span class="tracking-val" id="distance-value">0.00</span>
+            <span class="tracking-lbl">Дистанция</span>
+          </div>
+          <div class="tracking-stat-card">
+            <span class="tracking-val" id="time-value">00:00</span>
+            <span class="tracking-lbl">Время</span>
+          </div>
         </div>
       </div>
-    </header>
+    </div>
 
     <!-- Контейнер Google Maps с поддержкой Map ID -->
     <div id="map"></div>
 
-    <!-- Нижняя панель действий в виде плавающего Frosted Glass Дока (как в приложении Leafora) -->
+    <!-- Нижняя панель действий: только кнопка отметки полиции -->
     <div class="controls-overlay">
       <div class="controls-dock">
-        <div class="controls-row">
-          <button class="btn-secondary" id="btn-gps" onclick="toggleGPS()">
-            <span>📍</span> <span id="gps-btn-text">Мой GPS</span>
-          </button>
-          <button class="btn-secondary" onclick="resetToAntibes()">
-            <span>📍</span> <span>В Антиб</span>
-          </button>
-          <button class="btn-secondary" id="btn-demo" onclick="toggleDemoMode()">
-            <span>▶️</span> <span id="demo-btn-text">Тест</span>
-          </button>
-          <button class="btn-secondary" onclick="addHazard('accident')">
-            <span>⚠️</span> <span>ДТП</span>
-          </button>
-        </div>
-
-        <div class="controls-row">
-          <!-- Кнопка 1 клик в стиле главной CTA кнопки Leafora -->
-          <button class="btn-quick-police" onclick="addPoliceReport()">
-            <span>🚨</span>
-            <span>Полиция здесь (1 клик)</span>
-            <span class="btn-arrow-icon">→</span>
-          </button>
-        </div>
+        <!-- Кнопка 1 клик в стиле главной CTA кнопки Leafora -->
+        <button class="btn-quick-police" onclick="addPoliceReport()">
+          <span>🚨</span>
+          <span>Полиция здесь (1 клик)</span>
+          <span class="btn-arrow-icon">→</span>
+        </button>
       </div>
     </div>
   </div>
@@ -1474,7 +1525,7 @@
     let userTrackPolyline = null;
     let trackCoordinates = [];
     let reports = [];
-    let streetPolylines = [];
+    let hazardCircles = [];
 
     let currentSpeed = 0;
     let maxSpeed = 0;
@@ -1525,6 +1576,32 @@
       } else {
         document.exitFullscreen().catch(() => { });
       }
+    }
+
+    // --- ПАНЕЛЬ ТРЕКИНГА (ОТДЕЛЬНЫЙ РАЗДЕЛ СВЕРХУ) ---
+    function toggleTrackingPanel() {
+      const panel = document.getElementById('tracking-panel');
+      const btn = document.getElementById('tracking-toggle-btn');
+      if (!panel) return;
+      panel.classList.toggle('open');
+      if (btn) btn.classList.toggle('active', panel.classList.contains('open'));
+    }
+
+    function resetTrackingStats() {
+      totalDistanceKm = 0;
+      maxSpeed = 0;
+      tripSeconds = 0;
+      const elMax = document.getElementById('max-speed-value');
+      const elAvg = document.getElementById('avg-speed-value');
+      const elDist = document.getElementById('distance-value');
+      const elTime = document.getElementById('time-value');
+      const badge = document.getElementById('quick-track-badge');
+      if (elMax) elMax.innerText = '0.0';
+      if (elAvg) elAvg.innerText = '0.0';
+      if (elDist) elDist.innerText = '0.00';
+      if (elTime) elTime.innerText = '00:00';
+      if (badge) badge.innerText = '0.0 км';
+      showToast('🔄 Статистика трекинга сброшена');
     }
 
     function speakVoice(textRu, textFr = null) {
@@ -1659,71 +1736,38 @@
       }
     }
 
-    // --- ПОДСВЕТКА УЛИЦ КВАРТАЛА НА 2 КВАРТАЛА ВЛЕВО-ВПРАВО ---
-    function highlightStreetBlocks(lat, lng) {
-      if (!map) return;
-      const step = 0.0028; // ~250 метров (2 квартала)
+    // --- РОЗОВАЯ ЗОНА ОПОВЕЩЕНИЯ О ПОЛИЦИИ (ВНЕШНИЙ РАДИУС 45 М, ВНУТРЕННИЙ РАДИУС 20 М) ---
+    function drawPoliceCircle(lat, lng) {
+      if (!map || !window.google || !google.maps.Circle) return null;
 
-      const segments = [
-        // Главная улица сквозь точку (влево-вправо)
-        { from: [lng - step, lat], to: [lng + step, lat] },
-        // Пересекающая улица (вверх-вниз)
-        { from: [lng, lat - step], to: [lng, lat + step] },
-        // Соседняя улица севернее
-        { from: [lng - step * 0.8, lat + step * 0.55], to: [lng + step * 0.8, lat + step * 0.55] },
-        // Соседняя улица южнее
-        { from: [lng - step * 0.8, lat - step * 0.55], to: [lng + step * 0.8, lat - step * 0.55] }
-      ];
-
-      segments.forEach(seg => {
-        const url = `https://router.project-osrm.org/route/v1/driving/${seg.from[0]},${seg.from[1]};${seg.to[0]},${seg.to[1]}?overview=full&geometries=geojson`;
-
-        fetch(url)
-          .then(res => res.json())
-          .then(data => {
-            if (data.routes && data.routes[0]) {
-              const path = data.routes[0].geometry.coordinates.map(c => ({ lat: c[1], lng: c[0] }));
-              drawRedStreet(path);
-            } else {
-              drawFallbackStreet(seg);
-            }
-          })
-          .catch(() => {
-            drawFallbackStreet(seg);
-          });
-      });
-    }
-
-    function drawRedStreet(path) {
-      if (!map || path.length < 2) return;
-
-      // Внешнее неоновое свечение улицы
-      const glowLine = new google.maps.Polyline({
-        path: path,
-        strokeColor: "#ff0055",
-        strokeOpacity: 0.35,
-        strokeWeight: 12,
+      // Внешний розовый круг (радиус 45 метров)
+      const outerCircle = new google.maps.Circle({
+        strokeColor: "#ff2255",
+        strokeOpacity: 0.85,
+        strokeWeight: 2,
+        fillColor: "#ff2255",
+        fillOpacity: 0.14,
         map: map,
+        center: { lat, lng },
+        radius: 45, // Внешний радиус 45 м
+        clickable: true
       });
 
-      // Четкая красная линия самой улицы
-      const coreLine = new google.maps.Polyline({
-        path: path,
+      // Внутренний розовый круг (радиус 20 метров с таким же розовым цветом)
+      const innerCircle = new google.maps.Circle({
         strokeColor: "#ff2255",
         strokeOpacity: 0.95,
-        strokeWeight: 5,
+        strokeWeight: 2.5,
+        fillColor: "#ff2255",
+        fillOpacity: 0.35,
         map: map,
+        center: { lat, lng },
+        radius: 20, // Внутренний радиус 20 м
+        clickable: true
       });
 
-      streetPolylines.push(glowLine, coreLine);
-    }
-
-    function drawFallbackStreet(seg) {
-      const path = [
-        { lat: seg.from[1], lng: seg.from[0] },
-        { lat: seg.to[1], lng: seg.to[0] }
-      ];
-      drawRedStreet(path);
+      hazardCircles.push(outerCircle, innerCircle);
+      return { outerCircle, innerCircle };
     }
 
     // --- ДОБАВЛЕНИЕ МЕТКИ ЧЕРЕЗ AdvancedMarkerElement ---
@@ -1742,8 +1786,11 @@
       };
       reports.push(report);
 
-      // Подсвечиваем улицы квартала на 2 квартала в каждую сторону
-      highlightStreetBlocks(lat, lng);
+      // Для полиции создаем внешний круг 45 м и внутренний 20 м в розовом цвете
+      let policeZones = null;
+      if (type === 'police') {
+        policeZones = drawPoliceCircle(lat, lng);
+      }
 
       // Создаем кастомный DOM-элемент для AdvancedMarkerElement
       const pinContent = document.createElement("div");
@@ -1758,23 +1805,29 @@
         content: pinContent,
       });
 
-      // Информационное окно InfoWindow при клике на маркер
+      // Информационное окно InfoWindow при клике на маркер или зоны круга
       const infoWindow = new google.maps.InfoWindow({
         content: `
           <div style="color: #111; font-family: sans-serif; font-size: 13px; padding: 4px;">
             <b style="color: #ff2255;">${type === 'police' ? '🚨 Патруль полиции' : '⚠️ Опасность'}</b><br>
-            <span>Улицы этого квартала под контролем!</span><br>
+            <span>${type === 'police' ? 'Зона контроля полиции (внешний радиус 45 м, эпицентр 20 м)' : 'Внимание на дороге!'}</span><br>
             <small style="color: #666;">Актуально прямо сейчас • Antibes</small>
           </div>
         `
       });
 
-      advMarker.addListener("click", () => {
+      const openDetails = () => {
         infoWindow.open({
           anchor: advMarker,
           map: map,
         });
-      });
+      };
+
+      advMarker.addListener("click", openDetails);
+      if (policeZones) {
+        if (policeZones.outerCircle) policeZones.outerCircle.addListener("click", openDetails);
+        if (policeZones.innerCircle) policeZones.innerCircle.addListener("click", openDetails);
+      }
 
       // Сохраняем метку на сервере в SQLite БД
       if (sendToServer) {
@@ -1798,7 +1851,7 @@
     function addPoliceReport() {
       initAudio();
       addHazardPoint(currentCoords.lat, currentCoords.lng, 'police');
-      showToast('🚨 Метка полиции поставлена! Улицы квартала подсвечены.');
+      showToast('🚨 Метка полиции поставлена! Внешний радиус 45 м, внутренний 20 м.');
       speakVoice('Метка полиции установлена', 'Point de contrôle signalé');
     }
 
@@ -1816,14 +1869,6 @@
     }
 
     // --- ОБНОВЛЕНИЕ СПИДОМЕТРА ---
-    function setSpeedLimit(limit, e) {
-      speedLimit = limit;
-      document.querySelectorAll('.limit-btn').forEach(b => b.classList.remove('active'));
-      if (e && e.target) e.target.classList.add('active');
-      showToast(`Порог предупреждения: ${limit} км/ч`);
-      updateSpeed(currentSpeed);
-    }
-
     function updateSpeed(newSpeed) {
       currentSpeed = Math.round(newSpeed);
       if (currentSpeed > maxSpeed) {
@@ -1884,8 +1929,8 @@
 
       if (!isDemoActive) {
         isDemoActive = true;
-        btn.classList.add('active');
-        text.innerText = 'Стоп';
+        if (btn) btn.classList.add('active');
+        if (text) text.innerText = 'Стоп';
         startTripTimer();
         showToast('▶️ Симуляция поездки по улицам Антиба');
 
@@ -1909,13 +1954,15 @@
 
           totalDistanceKm += (demoSpeed / 3600);
           document.getElementById('distance-value').innerText = totalDistanceKm.toFixed(2);
+          const qb = document.getElementById('quick-track-badge');
+          if (qb) qb.innerText = `${totalDistanceKm.toFixed(1)} км`;
           updateSpeed(demoSpeed);
         }, 1000);
       } else {
         isDemoActive = false;
         clearInterval(demoInterval);
-        btn.classList.remove('active');
-        text.innerText = 'Тест поездки';
+        if (btn) btn.classList.remove('active');
+        if (text) text.innerText = 'Тест поездки';
         updateSpeed(0);
       }
     }
@@ -1947,6 +1994,8 @@
         if (dMeters >= 1.5 && dMeters < 80 && dtSeconds > 0.25) {
           totalDistanceKm += (dMeters / 1000);
           document.getElementById('distance-value').innerText = totalDistanceKm.toFixed(2);
+          const qb = document.getElementById('quick-track-badge');
+          if (qb) qb.innerText = `${totalDistanceKm.toFixed(1)} км`;
 
           trackCoordinates.push({ lat, lng });
           if (userTrackPolyline) userTrackPolyline.setPath(trackCoordinates);
@@ -1976,7 +2025,8 @@
       updateSpeed(smoothedSpeed);
 
       const accLabel = accuracy < 15 ? `🟢 GPS ±${Math.round(accuracy)}м` : `🟡 GPS ±${Math.round(accuracy)}м`;
-      document.getElementById('gps-btn-text').innerText = accLabel;
+      const gpsTxt = document.getElementById('gps-btn-text');
+      if (gpsTxt) gpsTxt.innerText = accLabel;
     }
 
     function handleGpsError(err) {
@@ -1996,8 +2046,8 @@
       if (!isTrackingGPS) {
         if (!navigator.geolocation) return alert('GPS не поддерживается данным браузером');
         isTrackingGPS = true;
-        btn.classList.add('active');
-        text.innerText = 'Поиск спутников...';
+        if (btn) btn.classList.add('active');
+        if (text) text.innerText = 'Поиск спутников...';
         startTripTimer();
         showToast('🛰️ Поиск сигнала GPS...');
 
@@ -2011,8 +2061,8 @@
         isTrackingGPS = false;
         lastGpsCoords = null;
         lastGpsTimestamp = null;
-        btn.classList.remove('active');
-        text.innerText = 'Мой GPS';
+        if (btn) btn.classList.remove('active');
+        if (text) text.innerText = 'Мой GPS';
         showToast('⏹️ GPS отключен');
       }
     }

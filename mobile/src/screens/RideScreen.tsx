@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, StyleSheet, Text, TouchableOpacity } from 'react-native';
-import MapView, { Marker, Polyline } from 'react-native-maps';
+import MapView, { Marker, Polyline, Circle } from 'react-native-maps';
 import { useRideStore } from '../store/useRideStore';
 import { useLocationTracking } from '../hooks/useLocationTracking';
 import { Speedometer } from '../components/Speedometer';
@@ -78,33 +78,36 @@ export const RideScreen: React.FC = () => {
           />
         )}
 
-        {/* Метки полиции и опасности */}
+        {/* Метки полиции и опасности: внешний радиус 45 м, внутренний 20 м */}
         {reports.map((report) => (
           <React.Fragment key={report.id}>
-            {/* Подсветка улиц квартала (пара кварталов влево-вправо) */}
-            <Polyline
-              coordinates={[
-                { latitude: report.latitude, longitude: report.longitude - 0.0028 },
-                { latitude: report.latitude, longitude: report.longitude + 0.0028 },
-              ]}
-              strokeColor="#ff2255"
-              strokeWidth={5}
-            />
-            <Polyline
-              coordinates={[
-                { latitude: report.latitude - 0.0028, longitude: report.longitude },
-                { latitude: report.latitude + 0.0028, longitude: report.longitude },
-              ]}
-              strokeColor="#ff2255"
-              strokeWidth={5}
-            />
+            {report.type === 'police' && (
+              <>
+                {/* Внешний розовый круг (радиус 45 м) */}
+                <Circle
+                  center={{ latitude: report.latitude, longitude: report.longitude }}
+                  radius={45}
+                  strokeColor="rgba(255, 34, 85, 0.85)"
+                  strokeWidth={2}
+                  fillColor="rgba(255, 34, 85, 0.15)"
+                />
+                {/* Внутренний розовый круг (радиус 20 м) */}
+                <Circle
+                  center={{ latitude: report.latitude, longitude: report.longitude }}
+                  radius={20}
+                  strokeColor="rgba(255, 34, 85, 0.95)"
+                  strokeWidth={2.5}
+                  fillColor="rgba(255, 34, 85, 0.35)"
+                />
+              </>
+            )}
             <Marker
               coordinate={{ latitude: report.latitude, longitude: report.longitude }}
               title={report.title}
-              description="Улицы квартала под контролем"
+              description={report.type === 'police' ? "Зона контроля полиции (R 45м / R 20м)" : "Опасность на дороге"}
             >
               <View style={styles.markerBadge}>
-                <Text style={styles.markerEmoji}>🚨</Text>
+                <Text style={styles.markerEmoji}>{report.type === 'police' ? '🚨' : '⚠️'}</Text>
               </View>
             </Marker>
           </React.Fragment>
