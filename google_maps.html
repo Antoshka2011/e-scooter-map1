@@ -2786,10 +2786,7 @@
         } catch (e) {}
       }
 
-      authToken = data.token;
-      currentUser = data.user;
-      localStorage.setItem('rideradar_token', authToken);
-      localStorage.setItem('rideradar_user', JSON.stringify(currentUser));
+      saveAuthSession(data.token, data.user);
       isMandatoryAuth = false;
 
       if (isLocalFallback) {
@@ -2884,10 +2881,7 @@
         }
       }
 
-      authToken = data.token;
-      currentUser = data.user;
-      localStorage.setItem('rideradar_token', authToken);
-      localStorage.setItem('rideradar_user', JSON.stringify(currentUser));
+      saveAuthSession(data.token, data.user);
       isMandatoryAuth = false;
 
       if (isLocalLogin) {
@@ -2943,6 +2937,8 @@
       currentUser = null;
       localStorage.removeItem('rideradar_token');
       localStorage.removeItem('rideradar_user');
+      localStorage.removeItem('rideradar_registered');
+      document.cookie = 'rideradar_registered=; max-age=0; path=/; SameSite=Lax';
       closeProfileModal();
       updateAuthUI();
       showToast('ℹ️ Вы вышли из аккаунта. Требуется авторизация.');
@@ -2971,57 +2967,60 @@
       }
     }
 
+    function saveAuthSession(token, user) {
+      authToken = token;
+      currentUser = user;
+      try {
+        localStorage.setItem('rideradar_token', authToken);
+        localStorage.setItem('rideradar_user', JSON.stringify(currentUser));
+        localStorage.setItem('rideradar_registered', 'true');
+      } catch (e) {}
+      try {
+        document.cookie = 'rideradar_registered=1; max-age=31536000; path=/; SameSite=Lax';
+      } catch (e) {}
+    }
+
+    function isAlreadyRegistered() {
+      try {
+        if (localStorage.getItem('rideradar_registered') === 'true') return true;
+        if (localStorage.getItem('rideradar_user')) return true;
+      } catch (e) {}
+      return document.cookie.includes('rideradar_registered=1');
+    }
+
     async function checkCurrentSession() {
-      if (authToken) {
-        try {
-          if (!authToken.startsWith('token_local_')) {
-            const response = await fetch(`${API_BASE}/api/auth/me`, {
-              headers: { 'Authorization': `Bearer ${authToken}` }
-            });
-            if (response.ok) {
-              const data = await response.json();
-              currentUser = data.user;
-              localStorage.setItem('rideradar_user', JSON.stringify(currentUser));
-            } else {
-              const cached = localStorage.getItem('rideradar_user');
-              if (cached) {
-                try { currentUser = JSON.parse(cached); } catch (e) {}
-              } else {
-                authToken = null;
-                currentUser = null;
-                localStorage.removeItem('rideradar_token');
-                localStorage.removeItem('rideradar_user');
-              }
-            }
-          } else {
-            const cached = localStorage.getItem('rideradar_user');
-            if (cached) {
-              try { currentUser = JSON.parse(cached); } catch (e) {}
-            }
-          }
-        } catch (e) {
-          const cached = localStorage.getItem('rideradar_user');
-          if (cached) {
-            try { currentUser = JSON.parse(cached); } catch (e) {}
-          }
-        }
-      } else {
+      // Мгновенно восстанавливаем сохранённого пользователя из localStorage
+      try {
         const cached = localStorage.getItem('rideradar_user');
         if (cached) {
-          try {
-            currentUser = JSON.parse(cached);
-            authToken = localStorage.getItem('rideradar_token') || ('token_local_' + Date.now());
-          } catch(e) {}
+          currentUser = JSON.parse(cached);
+          authToken = authToken || localStorage.getItem('rideradar_token') || ('token_local_' + Date.now());
         }
-      }
+      } catch (e) {}
 
       updateAuthUI();
 
-      // ОБЯЗАТЕЛЬНАЯ РЕГИСТРАЦИЯ ПРИ ВХОДЕ НА САЙТ
-      if (!currentUser) {
+      // Показываем обязательную регистрацию только если пользователь ещё ни разу не регистрировался
+      if (!currentUser && !isAlreadyRegistered()) {
         setTimeout(() => {
           openAuthModal('register', true);
         }, 300);
+      }
+
+      // Фоновая синхронизация профиля с сервером (без сброса уже сохранённой сессии)
+      if (authToken && !authToken.startsWith('token_local_')) {
+        try {
+          const response = await fetch(`${API_BASE}/api/auth/me`, {
+            headers: { 'Authorization': `Bearer ${authToken}` }
+          });
+          if (response.ok) {
+            const data = await response.json();
+            if (data && data.user) {
+              saveAuthSession(authToken, data.user);
+              updateAuthUI();
+            }
+          }
+        } catch (e) {}
       }
     }
 

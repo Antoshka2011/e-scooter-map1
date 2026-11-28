@@ -85,6 +85,11 @@ class ConnectionManager:
         self.active_connections: List[WebSocket] = []
 
     async def connect(self, websocket: WebSocket):
+        # Limit to 15 simultaneous clients for small deployment
+        if len(self.active_connections) >= 15:
+            # Refuse additional connections gracefully
+            await websocket.close(code=1000, reason='Connection limit reached')
+            return
         await websocket.accept()
         self.active_connections.append(websocket)
 
