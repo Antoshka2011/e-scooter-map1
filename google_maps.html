@@ -226,6 +226,17 @@
       box-shadow: 0 0 14px rgba(134, 239, 172, 0.35);
     }
 
+    .status-lang-select {
+      outline: none;
+      appearance: auto;
+      padding-right: 8px;
+    }
+
+    .status-lang-select option {
+      background: #0b1c14;
+      color: #ffffff;
+    }
+
     .speed-display-box {
       display: flex;
       align-items: baseline;
@@ -1562,11 +1573,11 @@
     <div class="alert-content">
       <div class="alert-icon">🚨</div>
       <div>
-        <div class="alert-title">Внимание: Патруль полиции!</div>
+        <div class="alert-title" id="alert-title-text">Внимание: Патруль полиции!</div>
         <div class="alert-subtitle" id="alert-distance">Впереди в 180 м • Снизьте скорость</div>
       </div>
     </div>
-    <button class="btn-secondary" style="padding: 7px 16px; font-size: 12.5px; border-radius: 9999px;" onclick="dismissAlert()">ОК</button>
+    <button class="btn-secondary" id="alert-ok-btn" style="padding: 7px 16px; font-size: 12.5px; border-radius: 9999px;" onclick="dismissAlert()">ОК</button>
   </div>
 
   <div style="display: flex; flex-direction: column; height: 100%; position: relative;">
@@ -1582,9 +1593,13 @@
         <div style="display: flex; gap: 5px; align-items: center;">
           <!-- Кнопка отдельного раздела трекинга -->
           <button class="status-badge status-badge-tracking" id="tracking-toggle-btn" onclick="toggleTrackingPanel()" title="Открыть панель трекинга">
-            📊 Трекинг <span id="quick-track-badge" style="font-size: 10px; opacity: 0.85; margin-left: 2px;">0.0 км</span>
+            📊 <span id="tracking-btn-label">Трекинг</span> <span id="quick-track-badge" style="font-size: 10px; opacity: 0.85; margin-left: 2px;">0.0 км</span>
           </button>
-          <button class="status-badge" onclick="toggleVoiceLang()" id="voice-lang-btn">🇫🇷/🇷🇺</button>
+          <select class="status-badge status-lang-select" id="voice-lang-select" onchange="setVoiceLang(this.value)" aria-label="Выбор языка">
+            <option value="ru-RU">🇷🇺 Русский</option>
+            <option value="fr-FR">🇫🇷 Français</option>
+            <option value="en-US">🇬🇧 English</option>
+          </select>
           <div class="status-badge" onclick="toggleMute()" style="cursor: pointer;">
             <span id="sound-icon">🔊</span>
           </div>
@@ -1593,7 +1608,7 @@
 
       <div class="speed-display-box">
         <span class="current-speed" id="speed-value">0</span>
-        <span class="speed-unit">км/ч</span>
+        <span class="speed-unit" id="speed-unit-label">км/ч</span>
       </div>
 
 
@@ -1644,7 +1659,7 @@
         <!-- Кнопка 1 клик в стиле главной CTA кнопки Leafora -->
         <button class="btn-quick-police" onclick="addPoliceReport()">
           <span>🚨</span>
-          <span>Полиция здесь (1 клик)</span>
+          <span id="quick-report-btn-text">Красная зона (1 клик)</span>
           <span class="btn-arrow-icon">→</span>
         </button>
       </div>
@@ -1724,7 +1739,7 @@
             <span class="welcome-feat-icon">⚡</span>
             <div class="welcome-feat-content">
               <div class="welcome-feat-title">Умный спидометр & Голосовой ассистент</div>
-              <div class="welcome-feat-desc">Поддержка лимитов 6 / 20 / 25 км/ч и оповещения на RU и FR языках</div>
+              <div class="welcome-feat-desc">Поддержка лимитов 6 / 20 / 25 км/ч и оповещения на RU, FR и EN языках</div>
             </div>
           </div>
           <div class="welcome-feat-card">
@@ -1921,7 +1936,7 @@
     let tripSeconds = 0;
     let tripTimer = null;
     let isSoundEnabled = true;
-    let currentLang = 'ru-RU'; // 'ru-RU' или 'fr-FR'
+    let currentLang = 'ru-RU'; // 'ru-RU', 'fr-FR' или 'en-US'
     let wakeLock = null;
 
     let isTrackingGPS = false;
@@ -1937,16 +1952,90 @@
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     }
 
-    function toggleVoiceLang() {
-      currentLang = currentLang === 'ru-RU' ? 'fr-FR' : 'ru-RU';
-      const label = currentLang === 'fr-FR' ? '🇫🇷 Français' : '🇷🇺 Русский';
-      document.getElementById('voice-lang-btn').innerText = label;
-      showToast('Язык озвучки: ' + label);
-      if (currentLang === 'fr-FR') {
-        speakVoice('Alerte vocale en français activée');
-      } else {
-        speakVoice('Голосовые подсказки на русском');
+    const I18N = {
+      'ru-RU': {
+        btnLabel: '🇷🇺 Русский',
+        toastLang: 'Язык: 🇷🇺 Русский',
+        quickReport: 'Красная зона (1 клик)',
+        trackingBtn: 'Трекинг',
+        speedUnit: 'км/ч',
+        alertTitle: 'Внимание: Патруль полиции!',
+        alertOk: 'ОК',
+        authLogin: '👤 Вход',
+        soundOn: '🔊 Звук',
+        soundOff: '🔇 Без звука',
+        gpsSearching: '🛰️ Поиск сигнала GPS...',
+        gpsUnsupported: '⚠️ GPS не поддерживается данным браузером',
+        gpsErrPerm: '⚠️ Ошибка GPS: Разрешите доступ к геопозиции в браузере.',
+        gpsErrUnavail: '⚠️ Ошибка GPS: Спутниковый сигнал недоступен.',
+        gpsErrTimeout: '⚠️ Ошибка GPS: Таймаут ожидания спутников.'
+      },
+      'fr-FR': {
+        btnLabel: '🇫🇷 Français',
+        toastLang: 'Langue : 🇫🇷 Français',
+        quickReport: 'Zone rouge (1 clic)',
+        trackingBtn: 'Suivi',
+        speedUnit: 'km/h',
+        alertTitle: 'Attention : Contrôle de police !',
+        alertOk: 'OK',
+        authLogin: '👤 Connexion',
+        soundOn: '🔊 Son',
+        soundOff: '🔇 Muet',
+        gpsSearching: '🛰️ Recherche du signal GPS...',
+        gpsUnsupported: '⚠️ GPS non pris en charge par ce navigateur',
+        gpsErrPerm: '⚠️ Erreur GPS : Autorisez la géolocalisation dans le navigateur.',
+        gpsErrUnavail: '⚠️ Erreur GPS : Signal satellite indisponible.',
+        gpsErrTimeout: '⚠️ Erreur GPS : Délai d’attente GPS dépassé.'
+      },
+      'en-US': {
+        btnLabel: '🇬🇧 English',
+        toastLang: 'Language: 🇬🇧 English',
+        quickReport: 'Red zone (1 click)',
+        trackingBtn: 'Tracking',
+        speedUnit: 'km/h',
+        alertTitle: 'Warning: Police patrol!',
+        alertOk: 'OK',
+        authLogin: '👤 Sign in',
+        soundOn: '🔊 Sound',
+        soundOff: '🔇 Muted',
+        gpsSearching: '🛰️ Searching for GPS signal...',
+        gpsUnsupported: '⚠️ GPS is not supported by this browser',
+        gpsErrPerm: '⚠️ GPS Error: Please allow location access in your browser.',
+        gpsErrUnavail: '⚠️ GPS Error: Satellite signal unavailable.',
+        gpsErrTimeout: '⚠️ GPS Error: GPS request timed out.'
       }
+    };
+
+    function applyLanguage(lang) {
+      const t = I18N[lang] || I18N['ru-RU'];
+      document.documentElement.lang = lang.split('-')[0];
+      const langSelect = document.getElementById('voice-lang-select');
+      if (langSelect) langSelect.value = lang;
+      const setEl = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = val;
+      };
+      setEl('quick-report-btn-text', t.quickReport);
+      setEl('tracking-btn-label', t.trackingBtn);
+      setEl('speed-unit-label', t.speedUnit);
+      setEl('alert-title-text', t.alertTitle);
+      setEl('alert-ok-btn', t.alertOk);
+      if (!currentUser) {
+        setEl('auth-nav-btn', t.authLogin);
+      }
+    }
+
+    function setVoiceLang(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      const t = I18N[currentLang];
+      applyLanguage(currentLang);
+      showToast(t.toastLang);
+      speakVoice(
+        'Голосовые подсказки на русском',
+        'Alerte vocale en français activée',
+        'English voice alerts enabled'
+      );
     }
 
     async function requestWakeLock() {
@@ -1991,7 +2080,7 @@
       showToast('🔄 Статистика трекинга сброшена');
     }
 
-    function speakVoice(textRu, textFr = null) {
+    function speakVoice(textRu, textFr = null, textEn = null) {
       if (!isSoundEnabled || !window.speechSynthesis) return;
       const now = Date.now();
       if (now - lastVoiceTime < 5000) return;
@@ -1999,7 +2088,9 @@
 
       try {
         window.speechSynthesis.cancel();
-        const phrase = (currentLang === 'fr-FR' && textFr) ? textFr : textRu;
+        let phrase = textRu;
+        if (currentLang === 'fr-FR' && textFr) phrase = textFr;
+        else if (currentLang === 'en-US' && textEn) phrase = textEn;
         const utterance = new SpeechSynthesisUtterance(phrase);
         utterance.lang = currentLang;
         utterance.rate = 1.05;
@@ -2033,13 +2124,21 @@
     function playSpeedWarning() {
       playBeep(650, 0.15, 'sawtooth');
       triggerVibration([200, 100, 200]);
-      speakVoice(`Снизьте скорость! Лимит ${speedLimit}`, `Ralentissez ! Limite ${speedLimit} kilomètres-heure`);
+      speakVoice(
+        `Снизьте скорость! Лимит ${speedLimit}`,
+        `Ralentissez ! Limite ${speedLimit} kilomètres-heure`,
+        `Slow down! Speed limit ${speedLimit}`
+      );
     }
 
     function playRadarPing() {
       playBeep(900, 0.25, 'sine');
       triggerVibration([300, 100, 300]);
-      speakVoice('Внимание, патруль полиции впереди!', 'Attention ! Contrôle de police devant vous !');
+      speakVoice(
+        'Внимание, патруль полиции впереди!',
+        'Attention ! Contrôle de police devant vous !',
+        'Warning, police patrol ahead!'
+      );
     }
 
     function toggleMute() {
@@ -2116,7 +2215,8 @@
         // Синхронизация меток с сервером и WebSocket
         initWebSocketAndServerReports();
 
-        showToast("🗺️ Google Maps с Advanced Markers успешно подключена!");
+        // Сразу запускаем поиск и трекинг по GPS для поездки
+        startAutoGPS();
       } catch (err) {
         console.error("Ошибка загрузки Google Maps:", err);
         showToast("⚠️ Ошибка инициализации Google Maps: " + err.message);
@@ -2238,8 +2338,8 @@
     function addPoliceReport() {
       initAudio();
       addHazardPoint(currentCoords.lat, currentCoords.lng, 'police');
-      showToast('🚨 Метка полиции поставлена! Внешний радиус 45 м, внутренний 20 м.');
-      speakVoice('Метка полиции установлена', 'Point de contrôle signalé');
+      showToast('🚨 Красная зона отмечена! Внешний радиус 45 м, внутренний 20 м.');
+      speakVoice('Красная зона отмечена', 'Zone rouge signalée', 'Red zone reported');
     }
 
     function addHazard(type) {
@@ -2417,12 +2517,43 @@
     }
 
     function handleGpsError(err) {
-      let msg = '⚠️ Ошибка GPS: ';
-      if (err.code === 1) msg += 'Разрешите доступ к геопозиции в браузере.';
-      else if (err.code === 2) msg += 'Спутниковый сигнал недоступен.';
-      else if (err.code === 3) msg += 'Таймаут ожидания спутников.';
-      else msg += err.message;
+      const t = I18N[currentLang] || I18N['ru-RU'];
+      let msg = t.gpsErrUnavail;
+      if (err.code === 1) msg = t.gpsErrPerm;
+      else if (err.code === 2) msg = t.gpsErrUnavail;
+      else if (err.code === 3) msg = t.gpsErrTimeout;
+      else if (err.message) msg = '⚠️ GPS: ' + err.message;
       showToast(msg);
+    }
+
+    function startAutoGPS() {
+      const t = I18N[currentLang] || I18N['ru-RU'];
+      if (!navigator.geolocation) {
+        showToast(t.gpsUnsupported);
+        return false;
+      }
+      if (isTrackingGPS && watchId !== null) return true;
+
+      isTrackingGPS = true;
+      const btn = document.getElementById('btn-gps');
+      const text = document.getElementById('gps-btn-text');
+      if (btn) btn.classList.add('active');
+      if (text) text.innerText = t.gpsSearching;
+      startTripTimer();
+      showToast(t.gpsSearching);
+
+      // Быстрый первичный запрос геопозиции + постоянное отслеживание в движении
+      navigator.geolocation.getCurrentPosition(
+        handleGpsSuccess,
+        () => {},
+        { enableHighAccuracy: true, timeout: 5000, maximumAge: 3000 }
+      );
+      watchId = navigator.geolocation.watchPosition(
+        handleGpsSuccess,
+        handleGpsError,
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 1000 }
+      );
+      return true;
     }
 
     function toggleGPS() {
@@ -2431,20 +2562,10 @@
       const text = document.getElementById('gps-btn-text');
 
       if (!isTrackingGPS) {
-        if (!navigator.geolocation) return alert('GPS не поддерживается данным браузером');
-        isTrackingGPS = true;
-        if (btn) btn.classList.add('active');
-        if (text) text.innerText = 'Поиск спутников...';
-        startTripTimer();
-        showToast('🛰️ Поиск сигнала GPS...');
-
-        watchId = navigator.geolocation.watchPosition(
-          handleGpsSuccess,
-          handleGpsError,
-          { enableHighAccuracy: true, timeout: 10000, maximumAge: 1000 }
-        );
+        startAutoGPS();
       } else {
-        if (watchId) navigator.geolocation.clearWatch(watchId);
+        if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+        watchId = null;
         isTrackingGPS = false;
         lastGpsCoords = null;
         lastGpsTimestamp = null;
@@ -2682,7 +2803,7 @@
       setTimeout(() => {
         closeAuthModal(true);
         showToast(`🚀 Райдер ${currentUser.name} успешно зарегистрирован!`);
-        speakVoice(`Добро пожаловать в систему, ${currentUser.name}`, `Bienvenue, ${currentUser.name}`);
+        speakVoice(`Добро пожаловать в систему, ${currentUser.name}`, `Bienvenue, ${currentUser.name}`, `Welcome, ${currentUser.name}`);
       }, 1000);
 
       submitBtn.disabled = false;
