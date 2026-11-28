@@ -1157,6 +1157,393 @@
       font-size: 11.5px;
       color: #86efac;
     }
+
+    /* ====== MOBILE RESPONSIVE ====== */
+
+    /* Safe area для телефонов с notch / Dynamic Island */
+    @supports (padding-top: env(safe-area-inset-top)) {
+      .dashboard-hud {
+        padding-top: calc(6px + env(safe-area-inset-top));
+      }
+      #proximity-alert {
+        top: calc(14px + env(safe-area-inset-top));
+      }
+      .controls-overlay {
+        bottom: calc(16px + env(safe-area-inset-bottom));
+      }
+    }
+
+    /* Телефоны до 480px */
+    @media (max-width: 480px) {
+
+      /* — Верхний HUD — */
+      .dashboard-hud {
+        padding: 4px 10px 6px;
+      }
+
+      .top-status-bar {
+        font-size: 10px;
+        gap: 3px;
+      }
+
+      .status-badge {
+        padding: 3px 7px;
+        font-size: 10px;
+        gap: 3px;
+      }
+
+      .speed-display-box {
+        gap: 4px;
+      }
+
+      .current-speed {
+        font-size: 32px;
+      }
+
+      .speed-unit {
+        font-size: 11px;
+      }
+
+      /* — Tracking Panel — */
+      .tracking-panel {
+        top: 82px;
+        width: calc(100% - 16px);
+      }
+
+      .tracking-inner {
+        padding: 7px 9px;
+        border-radius: 14px;
+      }
+
+      .tracking-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+      }
+
+      .tracking-val {
+        font-size: 13px;
+      }
+
+      .tracking-lbl {
+        font-size: 8px;
+      }
+
+      .tracking-stat-card {
+        padding: 5px 2px;
+        border-radius: 10px;
+      }
+
+      /* — Нижняя кнопка CTA — */
+      .controls-overlay {
+        bottom: 16px;
+        padding: 0 12px;
+      }
+
+      .controls-dock {
+        max-width: 100%;
+        border-radius: 20px;
+        padding: 5px;
+      }
+
+      .btn-quick-police {
+        font-size: 13px;
+        padding: 12px 16px;
+        gap: 8px;
+        border-radius: 16px;
+      }
+
+      .btn-quick-police .btn-arrow-icon {
+        font-size: 15px;
+      }
+
+      /* — Proximity Alert — */
+      #proximity-alert {
+        width: calc(100% - 16px);
+        padding: 10px 14px;
+        border-radius: 18px;
+      }
+
+      .alert-icon {
+        font-size: 22px;
+      }
+
+      .alert-title {
+        font-size: 12.5px;
+      }
+
+      .alert-subtitle {
+        font-size: 11px;
+      }
+
+      /* — Toast — */
+      #toast {
+        bottom: 90px;
+        padding: 10px 16px;
+        font-size: 12px;
+        max-width: calc(100% - 32px);
+      }
+
+      /* — Модальные окна — */
+      .modal-overlay {
+        padding: 10px;
+        align-items: flex-end;
+      }
+
+      .auth-card {
+        border-radius: 24px 24px 0 0;
+        max-height: 95vh;
+        max-width: 100%;
+      }
+
+      .welcome-header {
+        padding: 16px 16px 10px;
+      }
+
+      .welcome-badge {
+        font-size: 10px;
+        padding: 3px 9px;
+      }
+
+      .welcome-title-row {
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+
+      .welcome-headline {
+        font-size: 17px;
+      }
+
+      .welcome-subheadline {
+        font-size: 11px;
+      }
+
+      .auth-brand-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+        border-radius: 14px;
+      }
+
+      .welcome-features-grid {
+        gap: 5px;
+        margin: 8px 0 10px;
+      }
+
+      .welcome-feat-card {
+        padding: 6px 10px;
+        border-radius: 12px;
+        gap: 8px;
+      }
+
+      .welcome-feat-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
+        border-radius: 8px;
+      }
+
+      .welcome-feat-title {
+        font-size: 11px;
+      }
+
+      .welcome-feat-desc {
+        font-size: 9.5px;
+      }
+
+      .welcome-prompt-banner {
+        font-size: 10.5px;
+        padding: 6px 10px;
+        border-radius: 10px;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+
+      .auth-tabs {
+        margin-top: 12px;
+      }
+
+      .auth-tab-btn {
+        font-size: 12px;
+        padding: 7px 10px;
+      }
+
+      .auth-body {
+        padding: 16px 16px 20px;
+        gap: 10px;
+      }
+
+      .auth-header {
+        padding: 16px 16px 12px;
+      }
+
+      .auth-title {
+        font-size: 17px;
+      }
+
+      .auth-subtitle {
+        font-size: 11px;
+      }
+
+      /* Пароли в колонку на узком экране */
+      .form-row-2 {
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .form-group {
+        margin-bottom: 8px;
+      }
+
+      .form-label {
+        font-size: 10px;
+      }
+
+      .form-input {
+        padding: 10px 12px 10px 38px;
+        font-size: 13px;
+        border-radius: 16px;
+      }
+
+      .input-icon {
+        left: 12px;
+        font-size: 14px;
+      }
+
+      .auth-submit-btn {
+        font-size: 13.5px;
+        padding: 13px 20px;
+      }
+
+      .auth-info-note {
+        font-size: 10.5px;
+      }
+
+      .auth-footer-text {
+        font-size: 11.5px;
+      }
+
+      /* Профиль */
+      .profile-badge-card {
+        padding: 12px;
+        border-radius: 18px;
+        gap: 10px;
+      }
+
+      .profile-avatar {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+      }
+
+      .profile-name {
+        font-size: 15px;
+      }
+
+      .profile-email {
+        font-size: 11px;
+      }
+
+      .profile-details-grid {
+        padding: 10px 12px;
+        border-radius: 16px;
+        gap: 8px;
+      }
+
+      .profile-detail-item {
+        font-size: 11.5px;
+      }
+
+      .modal-close-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 18px;
+      }
+
+      /* QR-модалка */
+      #phone-modal .auth-card {
+        max-width: 100%;
+      }
+    }
+
+    /* Очень маленькие экраны (iPhone SE, 320px) */
+    @media (max-width: 360px) {
+      .current-speed {
+        font-size: 28px;
+      }
+
+      .status-badge {
+        padding: 2px 6px;
+        font-size: 9.5px;
+      }
+
+      .btn-quick-police {
+        font-size: 12px;
+        padding: 10px 14px;
+      }
+
+      .tracking-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .welcome-headline {
+        font-size: 15px;
+      }
+
+      .auth-tab-btn {
+        font-size: 11px;
+        padding: 6px 8px;
+      }
+    }
+
+    /* Ландшафтная ориентация на телефонах */
+    @media (max-height: 500px) and (orientation: landscape) {
+      .dashboard-hud {
+        padding: 2px 14px 4px;
+        flex-direction: row;
+        justify-content: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .top-status-bar {
+        width: auto;
+        margin-bottom: 0;
+      }
+
+      .speed-display-box {
+        margin: 0;
+      }
+
+      .current-speed {
+        font-size: 26px;
+      }
+
+      .controls-overlay {
+        bottom: 8px;
+      }
+
+      .controls-dock {
+        max-width: 360px;
+      }
+
+      .btn-quick-police {
+        padding: 8px 16px;
+        font-size: 12px;
+      }
+
+      .tracking-panel {
+        top: 56px;
+      }
+
+      .modal-overlay {
+        align-items: center;
+      }
+
+      .auth-card {
+        max-height: 90vh;
+        border-radius: 20px;
+      }
+    }
   </style>
 
   <!-- Google Maps JavaScript API с библиотеками marker и geometry -->
