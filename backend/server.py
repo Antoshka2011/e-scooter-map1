@@ -127,14 +127,16 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# Разрешаем CORS для подключения браузерного фронтенда
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+# Настройка CORS (для Same-Origin заголовки CORS не требуются; при необходимости можно задать CORS_ORIGINS через запятую)
+_cors_origins = [origin.strip() for origin in os.environ.get("CORS_ORIGINS", "").split(",") if origin.strip()]
+if _cors_origins:
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=_cors_origins,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
 
 # Хранилище меток в оперативной памяти (In-Memory кэш с синхронизацией)
 REPORTS_DB: Dict[str, Report] = {}
@@ -268,28 +270,10 @@ def api_get_db_status():
     """
     return get_db_stats()
 
-# --- СТАТИЧЕСКИЕ СТРАНИЦЫ ---
-
-@app.get("/")
-def get_root():
-    if os.path.exists("google_maps.html"):
-        return FileResponse("google_maps.html")
-    if os.path.exists("index.html"):
-        return FileResponse("index.html")
-    return {
-        "service": "RideRadar API",
-        "status": "online",
-        "active_reports": len([r for r in REPORTS_DB.values() if r.status == "active"]),
-        "docs_url": "/docs"
-    }
-
-@app.get("/google")
-def get_google_view():
-    if os.path.exists("google_maps.html"):
-        return FileResponse("google_maps.html")
-    if os.path.exists("index.html"):
-        return FileResponse("index.html")
-    return {"error": "google_maps.html not found"}
+@app.get("/api/health", status_code=200)
+def health_check():
+    """Публичный healthcheck-эндпоинт для проверки доступности сервера."""
+    return {"status": "ok"}
 
 # --- REST ЭНДПОИНТЫ МЕТОК ---
 
@@ -448,3 +432,70 @@ async def websocket_endpoint(websocket: WebSocket):
         manager.disconnect(websocket)
     except Exception:
         manager.disconnect(websocket)
+
+# --- РАЗДАЧА FRONTEND (SAME-ORIGIN) ---
+# Регистрируется строго ПОСЛЕ всех маршрутов /api/* и /ws, чтобы не перехватывать API.
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FRONTEND_DIR = os.path.realpath(os.path.join(BASE_DIR, "frontend"))
+
+def _resolve_frontend_file(filename: str) -> Optional[str]:
+    """Безопасно ищет статический файл внутри frontend/ (или в корне для обратной совместимости)."""
+    safe_name = filename.lstrip("/")
+    if not safe_name or safe_name.startswith("api/") or safe_name == "api":
+        return None
+    for directory in (FRONTEND_DIR, os.path.realpath(BASE_DIR)):
+        candidate = os.path.realpath(os.path.join(directory, safe_name))
+        if candidate.startswith(directory + os.sep) and os.path.isfile(candidate):
+            return candidate
+    return None
+
+@app.get("/", include_in_schema=False)
+def get_root():
+    for name in ("google_maps.html", "index.html"):
+        path = _resolve_frontend_file(name)
+        if path:
+            return FileResponse(path)
+    return {
+        "service": "RideRadar API",
+        "status": "online",
+        "active_reports": len([r for r in REPORTS_DB.values() if r.status == "active"]),
+        "docs_url": "/docs"
+    }
+
+@app.get("/manifest.json", include_in_schema=False)
+def get_manifest():
+    path = _resolve_frontend_file("manifest.json")
+    if path:
+        return FileResponse(path, media_type="application/manifest+json")
+    raise HTTPException(status_code=404, detail="manifest.json not found")
+
+@app.get("/google", include_in_schema=False)
+def get_google_view():
+    for name in ("google_maps.html", "index.html"):
+        path = _resolve_frontend_file(name)
+        if path:
+            return FileResponse(path)
+    raise HTTPException(status_code=404, detail="Frontend entry point not found")
+
+@app.get("/{full_path:path}", include_in_schema=False)
+def serve_frontend_spa(full_path: str):
+    """Отдаёт статические файлы из frontend/ и не перехватывает /api/* и системные маршруты."""
+    if full_path.startswith("api/") or full_path in ("api", "ws", "docs", "redoc", "openapi.json"):
+        raise HTTPException(status_code=404, detail="Not found")
+
+    asset_path = _resolve_frontend_file(full_path)
+    if asset_path:
+        return FileResponse(asset_path)
+
+    index_path = _resolve_frontend_file("index.html")
+    if index_path:
+        return FileResponse(index_path)
+    raise HTTPException(status_code=404, detail="Frontend not found")
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    port = int(os.getenv("PORT", "8000"))
+    uvicorn.run(app, host="0.0.0.0", port=port, reload=False)

@@ -52,7 +52,7 @@
     body {
       font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
       background-color: var(--bg-dark);
-      background-image: 
+      background-image:
         radial-gradient(circle at 50% 0%, rgba(34, 197, 94, 0.18), transparent 55%),
         radial-gradient(circle at 10% 40%, rgba(134, 239, 172, 0.1), transparent 45%),
         radial-gradient(circle at 90% 70%, rgba(245, 175, 25, 0.05), transparent 50%);
@@ -73,7 +73,7 @@
       max-width: 520px;
       background: linear-gradient(165deg, rgba(38, 14, 20, 0.92) 0%, rgba(18, 38, 28, 0.94) 100%);
       border: 1px solid rgba(251, 113, 133, 0.45);
-      box-shadow: 
+      box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.22),
         0 20px 50px rgba(0, 0, 0, 0.7),
         0 0 35px rgba(244, 63, 94, 0.3);
@@ -95,9 +95,12 @@
     }
 
     @keyframes alertPulse {
-      0%, 100% {
+
+      0%,
+      100% {
         box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), 0 0 25px rgba(244, 63, 94, 0.35);
       }
+
       50% {
         box-shadow: 0 16px 50px rgba(0, 0, 0, 0.8), 0 0 45px rgba(244, 63, 94, 0.65);
       }
@@ -115,9 +118,19 @@
     }
 
     @keyframes shake {
-      0%, 100% { transform: rotate(0); }
-      25% { transform: rotate(-10deg); }
-      75% { transform: rotate(10deg); }
+
+      0%,
+      100% {
+        transform: rotate(0);
+      }
+
+      25% {
+        transform: rotate(-10deg);
+      }
+
+      75% {
+        transform: rotate(10deg);
+      }
     }
 
     .alert-title {
@@ -139,7 +152,7 @@
     .dashboard-hud {
       background: rgba(11, 26, 19, 0.86);
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 
+      box-shadow:
         inset 0 -1px 0 rgba(255, 255, 255, 0.05),
         0 10px 25px rgba(0, 0, 0, 0.55),
         0 0 25px rgba(74, 222, 128, 0.08);
@@ -346,8 +359,17 @@
     }
 
     @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(1.3); }
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.35;
+        transform: scale(1.3);
+      }
     }
 
     .tracking-btn-action {
@@ -430,7 +452,7 @@
       max-width: 440px;
       background: rgba(11, 26, 19, 0.84);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 
+      box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.24),
         0 20px 50px rgba(0, 0, 0, 0.75),
         0 0 35px rgba(74, 222, 128, 0.1);
@@ -606,7 +628,7 @@
       background: rgba(11, 26, 19, 0.92);
       color: #f0fdf4;
       border: 1px solid rgba(134, 239, 172, 0.45);
-      box-shadow: 
+      box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.2),
         0 14px 40px rgba(0, 0, 0, 0.7),
         0 0 30px rgba(74, 222, 128, 0.2);
@@ -647,14 +669,19 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
     }
 
     .auth-card {
       background: linear-gradient(165deg, rgba(20, 44, 33, 0.92) 0%, rgba(11, 26, 19, 0.96) 100%);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 
+      box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.24),
         0 25px 65px rgba(0, 0, 0, 0.85),
         0 0 35px rgba(74, 222, 128, 0.14);
@@ -674,14 +701,22 @@
     .auth-card::-webkit-scrollbar {
       width: 6px;
     }
+
     .auth-card::-webkit-scrollbar-thumb {
       background: rgba(134, 239, 172, 0.25);
       border-radius: 4px;
     }
 
     @keyframes cardPop {
-      from { transform: scale(0.92) translateY(16px); opacity: 0; }
-      to { transform: scale(1) translateY(0); opacity: 1; }
+      from {
+        transform: scale(0.92) translateY(16px);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
     }
 
     .modal-shake {
@@ -689,10 +724,27 @@
     }
 
     @keyframes modalShakeAnim {
-      10%, 90% { transform: translate3d(-3px, 0, 0); }
-      20%, 80% { transform: translate3d(5px, 0, 0); }
-      30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
-      40%, 60% { transform: translate3d(6px, 0, 0); }
+
+      10%,
+      90% {
+        transform: translate3d(-3px, 0, 0);
+      }
+
+      20%,
+      80% {
+        transform: translate3d(5px, 0, 0);
+      }
+
+      30%,
+      50%,
+      70% {
+        transform: translate3d(-6px, 0, 0);
+      }
+
+      40%,
+      60% {
+        transform: translate3d(6px, 0, 0);
+      }
     }
 
     .welcome-header {
@@ -1176,9 +1228,11 @@
       .dashboard-hud {
         padding-top: calc(6px + env(safe-area-inset-top));
       }
+
       #proximity-alert {
         top: calc(14px + env(safe-area-inset-top));
       }
+
       .controls-overlay {
         bottom: calc(16px + env(safe-area-inset-bottom));
       }
@@ -1577,7 +1631,8 @@
         <div class="alert-subtitle" id="alert-distance">Впереди в 180 м • Снизьте скорость</div>
       </div>
     </div>
-    <button class="btn-secondary" id="alert-ok-btn" style="padding: 7px 16px; font-size: 12.5px; border-radius: 9999px;" onclick="dismissAlert()">ОК</button>
+    <button class="btn-secondary" id="alert-ok-btn" style="padding: 7px 16px; font-size: 12.5px; border-radius: 9999px;"
+      onclick="dismissAlert()">ОК</button>
   </div>
 
   <div style="display: flex; flex-direction: column; height: 100%; position: relative;">
@@ -1592,10 +1647,13 @@
 
         <div style="display: flex; gap: 5px; align-items: center;">
           <!-- Кнопка отдельного раздела трекинга -->
-          <button class="status-badge status-badge-tracking" id="tracking-toggle-btn" onclick="toggleTrackingPanel()" title="Открыть панель трекинга">
-            📊 <span id="tracking-btn-label">Трекинг</span> <span id="quick-track-badge" style="font-size: 10px; opacity: 0.85; margin-left: 2px;">0.0 км</span>
+          <button class="status-badge status-badge-tracking" id="tracking-toggle-btn" onclick="toggleTrackingPanel()"
+            title="Открыть панель трекинга">
+            📊 <span id="tracking-btn-label">Трекинг</span> <span id="quick-track-badge"
+              style="font-size: 10px; opacity: 0.85; margin-left: 2px;">0.0 км</span>
           </button>
-          <select class="status-badge status-lang-select" id="voice-lang-select" onchange="setVoiceLang(this.value)" aria-label="Выбор языка">
+          <select class="status-badge status-lang-select" id="voice-lang-select" onchange="setVoiceLang(this.value)"
+            aria-label="Выбор языка">
             <option value="ru-RU">🇷🇺 Русский</option>
             <option value="fr-FR">🇫🇷 Français</option>
             <option value="en-US">🇬🇧 English</option>
@@ -1620,12 +1678,16 @@
         <div class="tracking-top-row">
           <div class="tracking-title-box">
             <span style="font-size: 14px;">📊</span>
-            <span style="font-weight: 800; font-family: 'Outfit', sans-serif; font-size: 11.5px; letter-spacing: 0.3px; text-transform: uppercase;">Трекинг поездки</span>
+            <span
+              style="font-weight: 800; font-family: 'Outfit', sans-serif; font-size: 11.5px; letter-spacing: 0.3px; text-transform: uppercase;">Трекинг
+              поездки</span>
             <span class="tracking-live-dot"></span>
           </div>
           <div style="display: flex; gap: 5px; align-items: center;">
-            <button class="tracking-btn-action" onclick="resetTrackingStats()" title="Сбросить показатели">🔄 Сброс</button>
-            <button class="tracking-btn-action tracking-btn-close" onclick="toggleTrackingPanel()" title="Закрыть">✕</button>
+            <button class="tracking-btn-action" onclick="resetTrackingStats()" title="Сбросить показатели">🔄
+              Сброс</button>
+            <button class="tracking-btn-action tracking-btn-close" onclick="toggleTrackingPanel()"
+              title="Закрыть">✕</button>
           </div>
         </div>
 
@@ -1672,7 +1734,8 @@
   </div>
 
   <!-- Модальное окно с QR-кодом для телефона в стиле Leafora Frosted Glass -->
-  <div id="phone-modal" class="modal-overlay" style="display:none;" onclick="if(event.target === this) document.getElementById('phone-modal').style.display='none';">
+  <div id="phone-modal" class="modal-overlay" style="display:none;"
+    onclick="if(event.target === this) document.getElementById('phone-modal').style.display='none';">
     <div class="auth-card" style="max-width: 400px; text-align: center;">
       <div class="auth-header">
         <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -1683,18 +1746,22 @@
               <div class="auth-subtitle">Сканируйте QR-код для работы с GPS</div>
             </div>
           </div>
-          <button class="modal-close-btn" onclick="document.getElementById('phone-modal').style.display='none'" title="Закрыть">&times;</button>
+          <button class="modal-close-btn" onclick="document.getElementById('phone-modal').style.display='none'"
+            title="Закрыть">&times;</button>
         </div>
       </div>
       <div class="auth-body" style="align-items: center; text-align: center;">
         <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 4px;">
           Наведите камеру смартфона на QR-код для запуска приложения со спутниковым GPS:
         </p>
-        <div style="background: white; padding: 14px; border-radius: 24px; display: inline-block; box-shadow: 0 10px 30px rgba(0,0,0,0.4); margin: 6px 0;">
-          <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=http://192.168.1.198:8000" width="180" height="180" alt="QR-код" style="display:block; border-radius: 8px;" />
+        <div
+          style="background: white; padding: 14px; border-radius: 24px; display: inline-block; box-shadow: 0 10px 30px rgba(0,0,0,0.4); margin: 6px 0;">
+          <img id="phone-qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=http://localhost:8000" width="180"
+            height="180" alt="QR-код" style="display:block; border-radius: 8px;" />
         </div>
-        <div style="background: rgba(6, 18, 13, 0.65); border: 1px solid rgba(255, 255, 255, 0.1); padding: 10px 16px; border-radius: 9999px; font-size: 12.5px; font-family: monospace; color: var(--sage-primary); width: 100%; box-sizing: border-box; margin: 4px 0 10px;">
-          http://192.168.1.198:8000
+        <div id="phone-qr-url"
+          style="background: rgba(6, 18, 13, 0.65); border: 1px solid rgba(255, 255, 255, 0.1); padding: 10px 16px; border-radius: 9999px; font-size: 12.5px; font-family: monospace; color: var(--sage-primary); width: 100%; box-sizing: border-box; margin: 4px 0 10px;">
+          http://localhost:8000
         </div>
         <button class="auth-submit-btn" onclick="document.getElementById('phone-modal').style.display='none'">
           <span>Понятно, закрыть</span>
@@ -1705,9 +1772,10 @@
   </div>
 
   <!-- Модальное окно: Приветственная страница и обязательная регистрация/вход RideRadar -->
-  <div id="auth-modal" class="modal-overlay" style="display:none;" onclick="if(event.target === this) closeAuthModal();">
+  <div id="auth-modal" class="modal-overlay" style="display:none;"
+    onclick="if(event.target === this) closeAuthModal();">
     <div class="auth-card">
-      
+
       <!-- Приветственная страница компании RideRadar -->
       <div class="welcome-header">
         <div class="welcome-badge-row">
@@ -1715,7 +1783,8 @@
             <span class="welcome-badge-dot"></span>
             <span>RideRadar • Mobility Tech</span>
           </div>
-          <button id="auth-close-btn" class="modal-close-btn" onclick="closeAuthModal()" title="Закрыть" style="display:none;">&times;</button>
+          <button id="auth-close-btn" class="modal-close-btn" onclick="closeAuthModal()" title="Закрыть"
+            style="display:none;">&times;</button>
         </div>
 
         <div class="welcome-title-row">
@@ -1759,7 +1828,8 @@
 
         <!-- Вкладки Регистрация / Вход -->
         <div class="auth-tabs">
-          <button class="auth-tab-btn active" id="tab-btn-register" onclick="switchAuthTab('register')">🚀 Регистрация</button>
+          <button class="auth-tab-btn active" id="tab-btn-register" onclick="switchAuthTab('register')">🚀
+            Регистрация</button>
           <button class="auth-tab-btn" id="tab-btn-login" onclick="switchAuthTab('login')">🔑 Вход в аккаунт</button>
         </div>
       </div>
@@ -1775,7 +1845,8 @@
             <label class="form-label" for="reg-email">Электронная почта (Email)*</label>
             <div class="input-wrapper">
               <span class="input-icon">✉️</span>
-              <input type="email" id="reg-email" class="form-input" placeholder="rider@example.com" required autocomplete="email" />
+              <input type="email" id="reg-email" class="form-input" placeholder="rider@example.com" required
+                autocomplete="email" />
             </div>
           </div>
 
@@ -1783,7 +1854,8 @@
             <label class="form-label" for="reg-name">Имя райдера / Позывной*</label>
             <div class="input-wrapper">
               <span class="input-icon">👤</span>
-              <input type="text" id="reg-name" class="form-input" placeholder="Например: CyberRider" required autocomplete="username" />
+              <input type="text" id="reg-name" class="form-input" placeholder="Например: CyberRider" required
+                autocomplete="username" />
             </div>
           </div>
 
@@ -1791,7 +1863,8 @@
             <label class="form-label" for="reg-scooter">Модель самоката (необязательно)</label>
             <div class="input-wrapper">
               <span class="input-icon">🛴</span>
-              <input type="text" id="reg-scooter" class="form-input" placeholder="Например: Dualtron Spider / Ninebot Max G30" />
+              <input type="text" id="reg-scooter" class="form-input"
+                placeholder="Например: Dualtron Spider / Ninebot Max G30" />
             </div>
           </div>
 
@@ -1800,7 +1873,8 @@
               <label class="form-label" for="reg-password">Пароль (мин. 6)*</label>
               <div class="input-wrapper">
                 <span class="input-icon">🔒</span>
-                <input type="password" id="reg-password" class="form-input" placeholder="••••••••" minlength="6" required autocomplete="new-password" />
+                <input type="password" id="reg-password" class="form-input" placeholder="••••••••" minlength="6"
+                  required autocomplete="new-password" />
               </div>
             </div>
 
@@ -1808,7 +1882,8 @@
               <label class="form-label" for="reg-password2">Повтор пароля*</label>
               <div class="input-wrapper">
                 <span class="input-icon">🔒</span>
-                <input type="password" id="reg-password2" class="form-input" placeholder="••••••••" minlength="6" required autocomplete="new-password" />
+                <input type="password" id="reg-password2" class="form-input" placeholder="••••••••" minlength="6"
+                  required autocomplete="new-password" />
               </div>
             </div>
           </div>
@@ -1833,7 +1908,8 @@
             <label class="form-label" for="login-email">Электронная почта (Email)*</label>
             <div class="input-wrapper">
               <span class="input-icon">✉️</span>
-              <input type="email" id="login-email" class="form-input" placeholder="rider@example.com" required autocomplete="email" />
+              <input type="email" id="login-email" class="form-input" placeholder="rider@example.com" required
+                autocomplete="email" />
             </div>
           </div>
 
@@ -1841,7 +1917,8 @@
             <label class="form-label" for="login-password">Пароль*</label>
             <div class="input-wrapper">
               <span class="input-icon">🔒</span>
-              <input type="password" id="login-password" class="form-input" placeholder="••••••••" required autocomplete="current-password" />
+              <input type="password" id="login-password" class="form-input" placeholder="••••••••" required
+                autocomplete="current-password" />
             </div>
           </div>
 
@@ -1859,7 +1936,8 @@
   </div>
 
   <!-- Модальное окно профиля авторизованного пользователя -->
-  <div id="profile-modal" class="modal-overlay" style="display:none;" onclick="if(event.target === this) closeProfileModal();">
+  <div id="profile-modal" class="modal-overlay" style="display:none;"
+    onclick="if(event.target === this) closeProfileModal();">
     <div class="auth-card">
       <div class="auth-header">
         <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -2545,7 +2623,7 @@
       // Быстрый первичный запрос геопозиции + постоянное отслеживание в движении
       navigator.geolocation.getCurrentPosition(
         handleGpsSuccess,
-        () => {},
+        () => { },
         { enableHighAccuracy: true, timeout: 5000, maximumAge: 3000 }
       );
       watchId = navigator.geolocation.watchPosition(
@@ -2607,7 +2685,7 @@
     // =========================================================================
 
     function getApiBase() {
-      if (window.location.protocol.startsWith('http') && window.location.port === '8000') {
+      if (window.location.protocol.startsWith('http')) {
         return '';
       }
       return 'http://localhost:8000';
@@ -2783,7 +2861,7 @@
           const filtered = localAccounts.filter(a => a.email.toLowerCase() !== email.toLowerCase());
           filtered.push({ email: email.toLowerCase(), password: pass1, user: data.user, token: data.token });
           localStorage.setItem('rideradar_local_accounts', JSON.stringify(filtered));
-        } catch (e) {}
+        } catch (e) { }
       }
 
       saveAuthSession(data.token, data.user);
@@ -2911,7 +2989,7 @@
       document.getElementById('prof-id').innerText = currentUser.id || '—';
       if (currentUser.created_at) {
         const d = new Date(currentUser.created_at);
-        document.getElementById('prof-created').innerText = d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+        document.getElementById('prof-created').innerText = d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
       } else {
         document.getElementById('prof-created').innerText = 'Недавно';
       }
@@ -2974,17 +3052,17 @@
         localStorage.setItem('rideradar_token', authToken);
         localStorage.setItem('rideradar_user', JSON.stringify(currentUser));
         localStorage.setItem('rideradar_registered', 'true');
-      } catch (e) {}
+      } catch (e) { }
       try {
         document.cookie = 'rideradar_registered=1; max-age=31536000; path=/; SameSite=Lax';
-      } catch (e) {}
+      } catch (e) { }
     }
 
     function isAlreadyRegistered() {
       try {
         if (localStorage.getItem('rideradar_registered') === 'true') return true;
         if (localStorage.getItem('rideradar_user')) return true;
-      } catch (e) {}
+      } catch (e) { }
       return document.cookie.includes('rideradar_registered=1');
     }
 
@@ -2996,7 +3074,7 @@
           currentUser = JSON.parse(cached);
           authToken = authToken || localStorage.getItem('rideradar_token') || ('token_local_' + Date.now());
         }
-      } catch (e) {}
+      } catch (e) { }
 
       updateAuthUI();
 
@@ -3020,7 +3098,7 @@
               updateAuthUI();
             }
           }
-        } catch (e) {}
+        } catch (e) { }
       }
     }
 
@@ -3042,7 +3120,7 @@
       // 2. Подключение к WebSocket
       try {
         const wsProto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-        const wsHost = window.location.host || 'localhost:8000';
+        const wsHost = window.location.host;
         const wsUrl = `${wsProto}//${wsHost}/ws`;
         const ws = new WebSocket(wsUrl);
 
@@ -3057,15 +3135,29 @@
                 showToast(`🚨 Новая метка на сервере: ${rep.title}`);
               }
             }
-          } catch (e) {}
+          } catch (e) { }
         };
       } catch (e) {
         console.log('WS connection skipped:', e);
       }
     }
 
+    function initPhoneQrUrl() {
+      if (!window.location.protocol.startsWith('http')) return;
+      const appUrl = window.location.origin;
+      const qrImg = document.getElementById('phone-qr-img');
+      const qrText = document.getElementById('phone-qr-url');
+      if (qrImg) {
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(appUrl)}`;
+      }
+      if (qrText) {
+        qrText.textContent = appUrl;
+      }
+    }
+
     // Старт при загрузке DOM
     window.addEventListener('DOMContentLoaded', () => {
+      initPhoneQrUrl();
       checkCurrentSession();
       initGoogleMapsApp();
     });

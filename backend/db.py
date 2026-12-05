@@ -7,18 +7,41 @@ import re
 from datetime import datetime, timedelta, timezone
 from typing import Optional, Dict, Any, List
 
-DB_PATH = os.environ.get("DATABASE_PATH", os.path.join(os.path.dirname(__file__), "rideradar.db"))
+BASE_BACKEND_DIR = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_DATA_DIR = os.path.join(BASE_BACKEND_DIR, "data")
+
+
+def get_data_dir() -> str:
+    """Возвращает путь к директории данных из DATA_DIR (по умолчанию backend/data) и создаёт её при необходимости."""
+    data_dir = os.environ.get("DATA_DIR", "").strip()
+    if not data_dir:
+        data_dir = DEFAULT_DATA_DIR
+    os.makedirs(data_dir, exist_ok=True)
+    return data_dir
+
+
+def get_db_path() -> str:
+    """Возвращает путь к файлу базы данных SQLite внутри DATA_DIR."""
+    custom_db_path = os.environ.get("DATABASE_PATH", "").strip()
+    if custom_db_path:
+        db_dir = os.path.dirname(os.path.abspath(custom_db_path))
+        if db_dir:
+            os.makedirs(db_dir, exist_ok=True)
+        return custom_db_path
+    return os.path.join(get_data_dir(), "rideradar.db")
+
 
 def get_connection() -> sqlite3.Connection:
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(get_db_path())
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     conn.execute("PRAGMA journal_mode = WAL")
     return conn
 
+
 def init_db():
     """Инициализация базы данных SQLite с таблицами пользователей, сессий и меток"""
-    os.makedirs(os.path.dirname(os.path.abspath(DB_PATH)), exist_ok=True)
+    get_db_path()
     with get_connection() as conn:
         conn.executescript("""
         CREATE TABLE IF NOT EXISTS users (
@@ -222,7 +245,8 @@ def list_users(limit: int = 50) -> List[Dict[str, Any]]:
 
 def get_db_stats() -> Dict[str, Any]:
     """Статистика БД: количество пользователей, сессий, размер файла"""
-    db_size = os.path.getsize(DB_PATH) if os.path.exists(DB_PATH) else 0
+    db_path = get_db_path()
+    db_size = os.path.getsize(db_path) if os.path.exists(db_path) else 0
     with get_connection() as conn:
         cursor = conn.cursor()
         user_count = cursor.execute("SELECT COUNT(*) FROM users").fetchone()[0]
@@ -231,7 +255,7 @@ def get_db_stats() -> Dict[str, Any]:
 
     return {
         "status": "connected",
-        "database_file": os.path.basename(DB_PATH),
+        "database_file": os.path.basename(db_path),
         "database_size_bytes": db_size,
         "users_count": user_count,
         "active_sessions": session_count,
