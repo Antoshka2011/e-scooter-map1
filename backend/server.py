@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect, Query, HTTPException, Header, Depends, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, HTMLResponse
 from pydantic import BaseModel, Field
 
 from backend.db import (
@@ -450,12 +450,20 @@ def _resolve_frontend_file(filename: str) -> Optional[str]:
             return candidate
     return None
 
+def _serve_html_with_env(path: str) -> HTMLResponse:
+    """Отдаёт HTML-страницу, подставляя настройки из переменных окружения."""
+    with open(path, "r", encoding="utf-8") as f:
+        html = f.read()
+    maps_key = os.getenv("GOOGLE_MAPS_API_KEY", "")
+    html = html.replace("__GOOGLE_MAPS_API_KEY__", maps_key)
+    return HTMLResponse(content=html)
+
 @app.get("/", include_in_schema=False)
 def get_root():
     for name in ("google_maps.html", "index.html"):
         path = _resolve_frontend_file(name)
         if path:
-            return FileResponse(path)
+            return _serve_html_with_env(path)
     return {
         "service": "RideRadar API",
         "status": "online",
@@ -475,7 +483,7 @@ def get_google_view():
     for name in ("google_maps.html", "index.html"):
         path = _resolve_frontend_file(name)
         if path:
-            return FileResponse(path)
+            return _serve_html_with_env(path)
     raise HTTPException(status_code=404, detail="Frontend entry point not found")
 
 @app.get("/{full_path:path}", include_in_schema=False)
@@ -486,11 +494,13 @@ def serve_frontend_spa(full_path: str):
 
     asset_path = _resolve_frontend_file(full_path)
     if asset_path:
+        if asset_path.endswith(".html"):
+            return _serve_html_with_env(asset_path)
         return FileResponse(asset_path)
 
     index_path = _resolve_frontend_file("index.html")
     if index_path:
-        return FileResponse(index_path)
+        return _serve_html_with_env(index_path)
     raise HTTPException(status_code=404, detail="Frontend not found")
 
 
