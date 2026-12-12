@@ -253,11 +253,28 @@ def api_logout(
     return {"success": True, "message": "Сессия успешно завершена"}
 
 @app.get("/api/users")
-def api_get_users(limit: int = 50):
+def api_get_users(
+    limit: int = 50,
+    authorization: Optional[str] = Header(None),
+    token: Optional[str] = Query(None)
+):
     """
-    Список зарегистрированных пользователей из базы данных (для мониторинга и отладки)
+    Список зарегистрированных пользователей (только для авторизованных пользователей, без email и секретов).
     """
-    users = list_users(limit=limit)
+    auth_token = extract_token_from_header(authorization) or token
+    if not auth_token or not get_user_by_token(auth_token):
+        raise HTTPException(status_code=401, detail="Требуется авторизация")
+
+    users = [
+        {
+            "id": u["id"],
+            "name": u["name"],
+            "scooter_model": u["scooter_model"],
+            "reputation_score": u["reputation_score"],
+            "created_at": u["created_at"],
+        }
+        for u in list_users(limit=limit)
+    ]
     return {
         "count": len(users),
         "users": users
@@ -440,14 +457,13 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FRONTEND_DIR = os.path.realpath(os.path.join(BASE_DIR, "frontend"))
 
 def _resolve_frontend_file(filename: str) -> Optional[str]:
-    """Безопасно ищет статический файл внутри frontend/ (или в корне для обратной совместимости)."""
+    """Безопасно ищет статический файл строго внутри frontend/."""
     safe_name = filename.lstrip("/")
     if not safe_name or safe_name.startswith("api/") or safe_name == "api":
         return None
-    for directory in (FRONTEND_DIR, os.path.realpath(BASE_DIR)):
-        candidate = os.path.realpath(os.path.join(directory, safe_name))
-        if candidate.startswith(directory + os.sep) and os.path.isfile(candidate):
-            return candidate
+    candidate = os.path.realpath(os.path.join(FRONTEND_DIR, safe_name))
+    if candidate.startswith(FRONTEND_DIR + os.sep) and os.path.isfile(candidate):
+        return candidate
     return None
 
 def _serve_html_with_env(path: str) -> HTMLResponse:

@@ -18,6 +18,8 @@ ENV/
 !.env.example
 
 # Local SQLite database
+data/
+backend/data/
 *.db
 *.db-wal
 *.db-shm
